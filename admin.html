@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalchiFresh - Menú Digital</title>
+    <!-- Versión lista para vista previa y publicación en GitHub Pages -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#09090b',
+                            card: '#16161a',
+                            cardHover: '#1f1f25',
+                            yellow: '#facc15',
+                            yellowHover: '#eab308',
+                            cashea: '#FFE600',
+                            turquoise: '#38E8D6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #09090b;
+            color: #ffffff;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+        }
+        /* Luces ambientales radiales suaves + malla de puntos sutil */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                radial-gradient(circle at 50% -5%, rgba(250, 204, 21, 0.16), transparent 45%),
+                radial-gradient(circle at 90% 25%, rgba(239, 68, 68, 0.11), transparent 42%),
+                radial-gradient(circle at 12% 80%, rgba(250, 204, 21, 0.07), transparent 45%);
+            background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
+        @keyframes splashPop {
+            0% { opacity: 0; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .splash-pop { animation: splashPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .splash-exit { opacity: 0 !important; transform: scale(1.04); pointer-events: none; }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+        .animate-float-slow { animation: floatSlow 3.2s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-brand-bg text-white font-sans antialiased pb-28 overflow-x-hidden">
+
+    <!-- ==================== SPLASH SCREEN INICIAL ==================== -->
+    <div id="splash-screen" class="fixed inset-0 z-[100] bg-[#09090b] flex items-center justify-center p-6 transition-all duration-500">
+        <div class="splash-pop flex flex-col items-center gap-4">
+            <div id="splash-logo-wrap" class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-brand-yellow text-black border-4 border-brand-yellow shadow-[0_0_55px_rgba(250,204,21,0.3)] flex items-center justify-center overflow-hidden">
+                <img id="splash-logo-img" src="" alt="Logo SalchiFresh" class="hidden w-full h-full object-cover">
+                <svg id="splash-logo-text" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SalchiFresh">
+                    <circle cx="60" cy="60" r="58" fill="#facc15"/>
+                    <g stroke="#0d0d0f" stroke-width="3.5" stroke-linejoin="round" fill="#facc15">
+                        <polygon points="34,54 32,30 42,27 46,54"/>
+                        <polygon points="45,54 45,22 55,19 56,54"/>
+                        <polygon points="56,54 57,15 67,15 68,54"/>
+                        <polygon points="67,54 70,22 80,25 77,54"/>
+                        <polygon points="78,54 83,32 91,36 86,54"/>
+                    </g>
+                    <path d="M26 52 L94 52 L84 102 L36 102 Z" fill="#0d0d0f" stroke="#0d0d0f" stroke-width="2" stroke-linejoin="round"/>
+                    <text x="60" y="72" text-anchor="middle" fill="#facc15" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="22" letter-spacing="1">SAL</text>
+                    <text x="60" y="88" text-anchor="middle" fill="#facc15" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="20" letter-spacing="1">CHI</text>
+                    <text x="60" y="99" text-anchor="middle" fill="#facc15" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="11" letter-spacing="1.5">FRESH</text>
+                </svg>
+            </div>
+            <p class="font-display text-3xl sm:text-4xl font-bold tracking-widest uppercase">
+                <span class="text-white">SALCHI</span><span class="text-brand-yellow">FRESH</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== VISTA PÚBLICA DEL CLIENTE ==================== -->
+    <div id="view-public">
+        <!-- Cabecera Limpia -->
+        <header class="relative overflow-hidden border-b border-white/10 pt-7 pb-6 px-4">
+            <div class="max-w-4xl mx-auto flex flex-col items-center text-center gap-3">
+                <!-- Logo Circular -->
+                <div id="hero-logo-wrap" class="w-24 h-24 rounded-full border-4 border-brand-yellow bg-brand-yellow text-black flex items-center justify-center overflow-hidden shadow-xl">
+                    <img id="hero-logo-img" src="" alt="Logo SalchiFresh" class="hidden w-full h-full object-cover">
+                    <svg id="hero-logo-text" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SalchiFresh">
+                        <circle cx="60" cy="60" r="58" fill="#facc15"/>
+                        <g stroke="#0d0d0f" stroke-width="3.5" stroke-linejoin="round" fill="#facc15">
+                            <polygon points="34,54 32,30 42,27 46,54"/>
+                            <polygon points="45,54 45,22 55,19 56,54"/>
+                            <polygon points="56,54 57,15 67,15 68,54"/>
+                            <polygon points="67,54 70,22 80,25 77,54"/>
+                            <polygon points="78,54 83,32 91,36 86,54"/>
+                        </g>
+                        <path d="M26 52 L94 52 L84 102 L36 102 Z" fill="#0d0d0f" stroke="#0d0d0f" stroke-width="2" stroke-linejoin="round"/>
+                        <text x="60" y="72" text-anchor="middle" fill="#facc15" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="22" letter-spacing="1">SAL</text>
+                        <text x="60" y="88" text-anchor="middle" fill="#facc15" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="20" letter-spacing="1">CHI</text>
+                        <text x="60" y="99" text-anchor="middle" fill="#facc15" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="11" letter-spacing="1.5">FRESH</text>
+                    </svg>
+                </div>
+
+                <!-- Título (Triple clic abre Panel Admin oculto) -->
+                <h1 id="hero-brand-title" onclick="handleTitleTripleClick()" class="font-display text-4xl sm:text-5xl font-bold tracking-wide uppercase leading-none mt-1 select-none cursor-default">
+                    <span class="text-white">SALCHI</span><span class="text-brand-yellow">FRESH</span>
+                </h1>
+
+                <!-- Dirección Bellas Artes -->
+                <p class="text-xs sm:text-sm text-neutral-300 flex items-center justify-center gap-1.5 max-w-md leading-snug">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-red-500 shrink-0"></i>
+                    <span>Bellas Artes, Calle Rómulo Gallegos con Carlos Cruz Diez esq.</span>
+                </p>
+
+                <!-- Horario Diario y Estado en Vivo (America/Caracas) -->
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
+                    <span class="inline-flex items-center gap-1.5 bg-[#16161a]/90 border border-white/10 text-xs px-3.5 py-1.5 rounded-full text-neutral-200 font-medium">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-yellow"></i>
+                        <span>4:30 p.m. - 11:30 p.m.</span>
+                    </span>
+                    <span id="open-status-badge" class="inline-flex items-center gap-1.5 bg-red-950/60 border border-red-800/70 text-xs px-3.5 py-1.5 rounded-full text-red-300 font-semibold">
+                        <span id="open-status-dot" class="w-2 h-2 rounded-full bg-red-500"></span>
+                        <span id="open-status-text">Cerrado</span>
+                    </span>
+                </div>
+
+                <!-- Redes Sociales -->
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs text-neutral-300">
+                    <a href="https://www.instagram.com/salchifresh_/" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 hover:text-brand-yellow transition">
+                        <svg class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span>@salchifresh_</span>
+                    </a>
+                    <a href="https://www.facebook.com/salchifresh_" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 hover:text-brand-yellow transition">
+                        <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                        <span>salchifresh_</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@salchifresh" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 hover:text-brand-yellow transition">
+                        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path>
+                        </svg>
+                        <span>@salchifresh</span>
+                    </a>
+                </div>
+
+                <!-- Tarjeta Tasa BCV Oficial -->
+                <div class="w-full max-w-xs mt-1 bg-[#16161a]/90 backdrop-blur-sm border border-white/10 rounded-2xl p-3.5 text-center shadow-lg">
+                    <div class="flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Tasa BCV Oficial</span>
+                    </div>
+                    <p id="bcv-rate-display" class="font-display text-3xl font-bold text-brand-yellow mt-0.5 tracking-wide">940,77 Bs</p>
+                </div>
+            </div>
+        </header>
+        </div>
+    </header>
+
+        <!-- Pestaña Lateral Flotante de Cashea -->
+        <button type="button" onclick="openCasheaInfoModal()" aria-label="Información de Cashea"
+            class="fixed right-0 top-[42%] z-40 bg-[#FFE600] hover:bg-[#f5dc00] text-black py-3.5 pl-3 pr-2.5 rounded-l-2xl shadow-xl border-y border-l border-black/15 flex items-center justify-center transition transform hover:-translate-x-1 active:scale-95">
+            <span class="font-sans font-extrabold text-xl leading-none tracking-tight">C</span>
+        </button>
+
+        <!-- Barra de Categorías -->
+        <nav class="sticky top-0 z-30 bg-[#09090b]/90 backdrop-blur-md border-b border-white/10 py-3">
+            <div id="category-tabs" class="max-w-4xl mx-auto px-4 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        </nav>
+
+        <!-- Contenedor del Menú -->
+        <main id="menu-container" class="max-w-4xl mx-auto px-4 py-6 space-y-9"></main>
+
+        <!-- Pie de página limpio (SIN logo, SIN candado visible) -->
+        <footer class="max-w-4xl mx-auto px-4 pt-6 pb-10 border-t border-white/10 text-center">
+            <a href="https://www.instagram.com/nfctap.ve/" target="_blank" rel="noopener noreferrer"
+                class="text-xs text-neutral-400 hover:text-brand-yellow transition">
+                Menú digital por NFCtap
+            </a>
+        </footer>
+
+        <!-- Botón Flotante del Carrito -->
+        <div id="cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md hidden">
+            <button type="button" onclick="openCartDrawer()"
+                class="w-full bg-brand-yellow hover:bg-brand-yellowHover text-black rounded-2xl px-4 py-3 shadow-[0_12px_32px_rgba(250,204,21,0.3)] flex items-center justify-between gap-3 transition active:scale-[0.99]">
+                <div class="flex items-center gap-2.5">
+                    <span id="cart-bar-count" class="w-7 h-7 rounded-full bg-black text-brand-yellow font-bold text-xs flex items-center justify-center">0</span>
+                    <span class="font-display text-lg font-bold uppercase tracking-wide">Ver mi Pedido</span>
+                </div>
+                <div class="text-right leading-tight">
+                    <span id="cart-bar-usd" class="block font-display text-lg font-bold">$0.00</span>
+                    <span id="cart-bar-bs" class="block text-[10px] font-semibold opacity-80">Bs. 0,00</span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== PANEL ADMIN (DUEÑO) - SEPARADO ==================== -->
+    <div id="view-admin" class="hidden max-w-4xl mx-auto px-4 py-6 space-y-5 animate-fade-in">
+        <!-- Login -->
+        <section id="admin-login-gate" class="max-w-md mx-auto mt-10 bg-[#16161a]/95 border border-white/10 rounded-3xl p-6 shadow-2xl space-y-5">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-turquoise/15 border border-brand-turquoise/40 flex items-center justify-center text-brand-turquoise">
+                    <i data-lucide="lock" class="w-7 h-7"></i>
+                </div>
+                <h2 class="font-display text-2xl font-bold uppercase tracking-wide">Panel Admin (Dueño)</h2>
+                <p class="text-xs text-neutral-400">Gestiona la tasa BCV, productos, disponibilidad y logo del negocio.</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
+                <div>
+                    <label for="login-user" class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-1">Usuario</label>
+                    <input type="text" id="login-user" placeholder="admin" required
+                        class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                </div>
+                <div>
+                    <label for="login-pass" class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-1">Contraseña</label>
+                    <input type="password" id="login-pass" placeholder="1234" required
+                        class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                </div>
+                <p id="login-error" class="hidden text-xs text-red-400 font-semibold"></p>
+                <button type="submit" class="w-full bg-brand-turquoise hover:opacity-90 text-black font-bold py-3 rounded-xl text-sm transition active:scale-[0.98]">
+                    Iniciar Sesión
+                </button>
+            </form>
+            <div class="pt-3 border-t border-white/10 text-center">
+                <button type="button" onclick="switchView('public')" class="text-xs text-neutral-400 hover:text-white transition">
+                    ← Volver al Menú Público
+                </button>
+            </div>
+        </section>
+
+        <!-- Dashboard Admin -->
+        <section id="admin-dashboard" class="hidden space-y-5">
+            <!-- Cabecera con botón Salir en la esquina superior derecha -->
+            <div class="bg-[#16161a]/95 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-brand-turquoise">SalchiFresh · Administración</span>
+                    <h2 class="font-display text-2xl font-bold uppercase tracking-wide leading-tight">Panel de Control</h2>
+                </div>
+                <button type="button" onclick="logoutAdmin()" aria-label="Salir"
+                    class="bg-neutral-900 hover:bg-red-950/60 border border-neutral-700 hover:border-red-700/60 text-neutral-200 hover:text-red-300 font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shrink-0">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>Salir</span>
+                </button>
+            </div>
+
+            <!-- Editor de Tasa BCV -->
+            <div class="bg-[#16161a]/95 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
+                        <i data-lucide="dollar-sign" class="w-4 h-4 text-brand-turquoise"></i>
+                        <span>Tasa BCV Oficial (Bs por $1)</span>
+                    </h3>
+                    <p class="text-[11px] text-neutral-400">Actualiza automáticamente todos los precios en bolívares.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="number" step="0.01" min="1" id="admin-bcv-input"
+                        class="w-32 bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3 py-2 text-sm font-bold text-brand-yellow focus:outline-none">
+                    <button type="button" onclick="saveAdminBcvRate()" class="bg-brand-turquoise hover:opacity-90 text-black font-bold text-xs px-4 py-2.5 rounded-xl transition active:scale-95">
+                        Guardar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tarjeta Logo del Negocio (Protegida con modal de clave 1234) -->
+            <div class="bg-[#16161a]/95 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div id="admin-logo-wrap" class="w-14 h-14 rounded-full bg-brand-yellow text-black border-2 border-brand-yellow overflow-hidden shrink-0 flex items-center justify-center">
+                        <img id="admin-logo-img" src="" alt="Vista previa del logo" class="hidden w-full h-full object-cover">
+                        <svg id="admin-logo-text" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SalchiFresh">
+                            <circle cx="60" cy="60" r="58" fill="#facc15"/>
+                            <g stroke="#0d0d0f" stroke-width="3.5" stroke-linejoin="round" fill="#facc15">
+                                <polygon points="34,54 32,30 42,27 46,54"/>
+                                <polygon points="45,54 45,22 55,19 56,54"/>
+                                <polygon points="56,54 57,15 67,15 68,54"/>
+                                <polygon points="67,54 70,22 80,25 77,54"/>
+                                <polygon points="78,54 83,32 91,36 86,54"/>
+                            </g>
+                            <path d="M26 52 L94 52 L84 102 L36 102 Z" fill="#0d0d0f" stroke="#0d0d0f" stroke-width="2" stroke-linejoin="round"/>
+                            <text x="60" y="72" text-anchor="middle" fill="#facc15" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="22" letter-spacing="1">SAL</text>
+                            <text x="60" y="88" text-anchor="middle" fill="#facc15" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="20" letter-spacing="1">CHI</text>
+                            <text x="60" y="99" text-anchor="middle" fill="#facc15" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="11" letter-spacing="1.5">FRESH</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
+                            <i data-lucide="image" class="w-4 h-4 text-brand-turquoise"></i>
+                            <span>Logo del Negocio</span>
+                        </h3>
+                        <p class="text-[11px] text-neutral-400">Subir o eliminar el logo requiere clave de administrador.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="openLogoPinModal('upload')" class="bg-brand-turquoise hover:opacity-90 text-black font-bold text-xs px-4 py-2.5 rounded-xl transition active:scale-95 inline-flex items-center gap-1.5">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span>Subir Logo</span>
+                    </button>
+                    <input type="file" id="admin-logo-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                    <button type="button" onclick="openLogoPinModal('delete')" class="bg-red-950/40 hover:bg-red-950/70 border border-red-700/60 text-red-300 font-bold text-xs px-3.5 py-2.5 rounded-xl transition active:scale-95 inline-flex items-center gap-1.5">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span>Eliminar Logo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gestión de Precios y Disponibilidad -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-display text-xl font-bold uppercase tracking-wide text-brand-turquoise">Productos, Fotos y Precios</h3>
+                    <button type="button" onclick="openAddProductModal()"
+                        class="bg-brand-turquoise hover:opacity-90 text-black font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Agregar Producto</span>
+                    </button>
+                </div>
+                <div id="admin-products-list" class="space-y-3"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== MODAL AGREGAR PRODUCTO ==================== -->
+    <div id="add-product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#16161a] border border-white/10 rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display text-xl font-bold uppercase tracking-wide text-brand-turquoise">Nuevo Producto</h3>
+                <button type="button" onclick="closeAddProductModal()" class="w-8 h-8 rounded-full bg-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddProduct(event)" class="space-y-3">
+                <div>
+                    <label for="new-prod-name" class="text-[11px] font-semibold text-neutral-400 block mb-1">Nombre *</label>
+                    <input type="text" id="new-prod-name" required maxlength="60" placeholder="Ej: Perro Especial"
+                        class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="new-prod-cat" class="text-[11px] font-semibold text-neutral-400 block mb-1">Categoría *</label>
+                        <select id="new-prod-cat"
+                            class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+                            <option value="combos">🔥 Combos</option>
+                            <option value="perros">🌭 Perros Calientes</option>
+                            <option value="hamburguesas">🍔 Hamburguesas</option>
+                            <option value="salchipapas">🍟 Salchipapas</option>
+                            <option value="pepitos">🥖 Pepitos</option>
+                            <option value="extras">🌯 Enrrollados, Tenders y Patacón</option>
+                            <option value="bebidas">🥤 Bebidas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="new-prod-price" class="text-[11px] font-semibold text-neutral-400 block mb-1">Precio USD *</label>
+                        <input type="number" id="new-prod-price" required step="0.1" min="0" placeholder="5.00"
+                            class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label for="new-prod-desc" class="text-[11px] font-semibold text-neutral-400 block mb-1">Descripción</label>
+                    <textarea id="new-prod-desc" rows="2" maxlength="160" placeholder="Ingredientes o detalles..."
+                        class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3 py-2 text-sm text-white focus:outline-none resize-none"></textarea>
+                </div>
+                <div>
+                    <label for="new-prod-photo" class="text-[11px] font-semibold text-neutral-400 block mb-1">Foto del producto (opcional)</label>
+                    <input type="file" id="new-prod-photo" accept="image/*"
+                        class="w-full text-xs text-neutral-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-brand-turquoise/20 file:text-brand-turquoise file:font-bold">
+                </div>
+                <button type="submit" class="w-full bg-brand-turquoise hover:opacity-90 text-black font-bold py-2.5 rounded-xl text-sm transition active:scale-[0.98]">
+                    Guardar Producto
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL INFO CASHEA ==================== -->
+    <div id="cashea-info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#16161a] border border-[#FFE600]/60 rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between">
+                <span class="bg-[#FFE600] text-black px-3.5 py-1 rounded-full font-extrabold text-sm lowercase">cashea</span>
+                <button type="button" onclick="closeCasheaInfoModal()" class="w-8 h-8 rounded-full bg-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-2 text-xs text-neutral-300 leading-relaxed">
+                <p class="font-bold text-white text-sm text-center">¡Aceptamos Cashea en SalchiFresh!</p>
+                <p class="text-center">Selecciona <strong class="text-[#FFE600]">Cashea</strong> en tu carrito al finalizar el pedido para pagar con inicial y cuotas.</p>
+                <p class="bg-[#1b1b20] border border-[#FFE600]/40 rounded-xl p-3 text-[#FFE600] font-semibold text-center">
+                    Compra mínima requerida: $15.00
+                </p>
+            </div>
+            <button type="button" onclick="closeCasheaInfoModal()" class="w-full bg-[#FFE600] hover:bg-[#f5dc00] text-black font-bold py-2.5 rounded-xl text-xs transition active:scale-95">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CALIFICAR LA COMIDA ==================== -->
+    <div id="rating-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#16161a] border border-brand-yellow/50 rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl animate-fade-in text-center">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-brand-yellow">¡Gracias por tu pedido!</span>
+                <button type="button" onclick="closeRatingModal()" class="w-8 h-8 rounded-full bg-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center" aria-label="Cerrar">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-1">
+                <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-white">¿Qué tal estuvo tu comida?</h3>
+                <p class="text-xs text-neutral-400">Tu opinión nos ayuda a seguir mejorando en SalchiFresh.</p>
+            </div>
+
+            <!-- Estrellas 1 a 5 -->
+            <div id="rating-stars" class="flex items-center justify-center gap-2 py-1">
+                <button type="button" onclick="setRating(1)" data-star="1" class="rating-star text-3xl text-neutral-600 transition transform hover:scale-110" aria-label="1 estrella">★</button>
+                <button type="button" onclick="setRating(2)" data-star="2" class="rating-star text-3xl text-neutral-600 transition transform hover:scale-110" aria-label="2 estrellas">★</button>
+                <button type="button" onclick="setRating(3)" data-star="3" class="rating-star text-3xl text-neutral-600 transition transform hover:scale-110" aria-label="3 estrellas">★</button>
+                <button type="button" onclick="setRating(4)" data-star="4" class="rating-star text-3xl text-neutral-600 transition transform hover:scale-110" aria-label="4 estrellas">★</button>
+                <button type="button" onclick="setRating(5)" data-star="5" class="rating-star text-3xl text-neutral-600 transition transform hover:scale-110" aria-label="5 estrellas">★</button>
+            </div>
+            <p id="rating-label" class="text-xs font-bold text-brand-yellow h-4">Toca una estrella para calificar</p>
+
+            <textarea id="rating-comment" rows="2" maxlength="180" placeholder="Cuéntanos tu experiencia (opcional)..."
+                class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-yellow rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-500 focus:outline-none resize-none"></textarea>
+
+            <button type="button" onclick="submitRating()"
+                class="w-full bg-brand-yellow hover:bg-brand-yellowHover text-black font-bold py-3 rounded-xl text-sm transition active:scale-[0.98] shadow-lg">
+                Enviar Calificación
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE CLAVE PARA LOGO (1234) ==================== -->
+    <div id="logo-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#16161a] border border-white/10 rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between gap-2">
+                <h3 id="logo-modal-title" class="font-display text-xl font-bold uppercase tracking-wide text-white">Confirmar Clave</h3>
+                <button type="button" onclick="closeLogoPinModal()" class="w-8 h-8 rounded-full bg-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p id="logo-modal-desc" class="text-xs text-neutral-400">Ingresa la clave de administrador (1234) para continuar.</p>
+            <form onsubmit="confirmLogoPinAction(event)" class="space-y-3">
+                <input type="password" id="logo-pin-input" autocomplete="off" placeholder="Clave de administrador"
+                    class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                <p id="logo-pin-error" class="hidden text-xs text-red-400 font-semibold">Clave incorrecta.</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="closeLogoPinModal()" class="bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 font-bold py-2.5 rounded-xl text-xs transition">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="logo-modal-confirm-btn" class="bg-brand-turquoise text-black font-bold py-2.5 rounded-xl text-xs transition">
+                        Confirmar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== DRAWER DEL CARRITO Y PAGO MÓVIL ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/80 backdrop-blur-sm">
+        <div class="bg-[#111114] w-full max-w-md h-full flex flex-col border-l border-white/10 shadow-2xl animate-slide-up sm:animate-none">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between bg-[#09090b]">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-yellow"></i>
+                    <h2 class="font-display text-2xl font-bold uppercase tracking-wide">Tu Pedido</h2>
+                </div>
+                <button type="button" onclick="closeCartDrawer()" class="text-neutral-400 hover:text-white bg-neutral-800 w-9 h-9 rounded-full flex items-center justify-center transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-4 space-y-4">
+                <!-- Promo Dinámica de Perros en el Carrito -->
+                <div id="cart-hotdog-promo" class="hidden rounded-xl p-3 text-xs font-bold leading-snug border"></div>
+
+                <!-- Lista de Productos en el Carrito -->
+                <div id="cart-items-list" class="space-y-2.5"></div>
+
+                <!-- Selector de Tipo de Entrega -->
+                <div class="bg-[#16161a] border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-yellow flex items-center gap-1.5">
+                        <i data-lucide="truck" class="w-3.5 h-3.5"></i> Tipo de entrega
+                    </span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btn-delivery" onclick="setDeliveryType('Delivery GRATIS')"
+                            class="border-2 border-brand-yellow bg-brand-yellow/10 text-white rounded-xl py-2.5 px-3 text-xs font-bold flex flex-col items-center gap-1 transition">
+                            <i data-lucide="bike" class="w-4 h-4 text-brand-yellow"></i>
+                            <span>Delivery GRATIS</span>
+                        </button>
+                        <button type="button" id="btn-pickup" onclick="setDeliveryType('Retirar en local')"
+                            class="border-2 border-neutral-700 bg-neutral-900 text-neutral-400 rounded-xl py-2.5 px-3 text-xs font-bold flex flex-col items-center gap-1 transition">
+                            <i data-lucide="store" class="w-4 h-4"></i>
+                            <span>Retirar en local</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selector de Método de Pago -->
+                <div class="bg-[#16161a] border border-white/10 rounded-2xl p-3.5 space-y-3">
+                    <label for="cust-payment" class="text-xs font-bold uppercase tracking-wider text-brand-yellow block">Método de Pago</label>
+                    <select id="cust-payment" onchange="handlePaymentChange()"
+                        class="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-brand-yellow">
+                        <option value="Pago Móvil BDV">Pago Móvil BDV</option>
+                        <option value="Efectivo $ (Divisas)">Efectivo $ (Divisas)</option>
+                        <option value="Efectivo Bs.">Efectivo Bs.</option>
+                        <option value="Punto de Venta">Punto de Venta</option>
+                        <option value="Zelle">Zelle</option>
+                        <option value="Cashea">Cashea</option>
+                    </select>
+
+                    <!-- Validación estricta de Cashea ($15.00 mínimo) -->
+                    <div id="cashea-section" class="hidden">
+                        <div id="cashea-status-box" class="rounded-xl p-3 text-xs font-semibold border"></div>
+                    </div>
+
+                    <!-- Pago Móvil Dinámico en Bs. -->
+                    <div id="pago-movil-section" class="bg-[#1b1b20] border border-brand-yellow/40 rounded-xl p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-sm font-bold text-brand-yellow uppercase tracking-wide">Datos Pago Móvil</span>
+                            <button type="button" onclick="copyPagoMovil()" class="bg-brand-yellow hover:bg-brand-yellowHover text-black font-bold text-[11px] px-2.5 py-1 rounded-lg transition active:scale-95">
+                                Copiar
+                            </button>
+                        </div>
+                        <div class="text-xs space-y-1">
+                            <div class="flex justify-between"><span class="text-neutral-400">Banco:</span><span class="font-semibold">0102 (Venezuela)</span></div>
+                            <div class="flex justify-between"><span class="text-neutral-400">Cédula:</span><span class="font-semibold">26903550</span></div>
+                            <div class="flex justify-between"><span class="text-neutral-400">Teléfono:</span><span class="font-semibold">04125529421</span></div>
+                            <div class="flex justify-between pt-1.5 mt-1 border-t border-neutral-700">
+                                <span class="text-neutral-300 font-semibold">Monto exacto:</span>
+                                <span id="pago-movil-amount-bs" class="font-bold text-brand-yellow">Bs. 0,00</span>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-neutral-700/80">
+                            <label for="cust-ref" class="text-[11px] text-neutral-300 block mb-1">Nro. de referencia (opcional, 4 dígitos si ya pagaste)</label>
+                            <input type="text" id="cust-ref" inputmode="numeric" maxlength="4" placeholder="Ej: 1234"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
+                                class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-yellow rounded-lg px-3 py-2 text-sm text-white placeholder-neutral-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-white/10 bg-[#09090b] space-y-3">
+                <div class="flex justify-between items-baseline">
+                    <span class="font-display text-lg uppercase font-bold">Total</span>
+                    <div class="text-right">
+                        <span id="drawer-total-usd" class="block font-display text-2xl font-bold text-brand-yellow leading-none">$0.00</span>
+                        <span id="drawer-total-bs" class="block text-xs text-neutral-300 font-semibold mt-0.5">Bs. 0,00</span>
+                    </div>
+                </div>
+                <button type="button" id="confirm-order-btn" onclick="sendOrderWhatsApp()"
+                    class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 text-base shadow-lg transition active:scale-[0.98]">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Enviar Pedido por WhatsApp</span>
+                </button>
+                <a href="https://search.google.com/local/writereview?placeid=ChIJQ8uQBbnDfY4RQT_kcHzFWkw" target="_blank" rel="noopener noreferrer" id="post-order-rate-btn"
+                    class="hidden w-full bg-brand-yellow/15 hover:bg-brand-yellow/25 border border-brand-yellow/60 text-brand-yellow font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs transition active:scale-[0.98]">
+                    <span>⭐ Calificar la comida en Google</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] hidden bg-neutral-900 border border-brand-yellow text-white px-4 py-2.5 rounded-full shadow-2xl text-xs font-bold flex items-center gap-2 whitespace-nowrap">
+        <i data-lucide="check-circle" class="w-4 h-4 text-brand-yellow shrink-0"></i>
+        <span id="toast-msg">Listo</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'salchifresh_full_v2';
+        const LOGO_KEY = 'salchifresh_logo_v1';
+        const ADMIN_PIN = '1234';
+        const WHATSAPP_NUMBER = '18782303905';
+
+        const DEFAULT_STATE = {
+            bcvRate: 940.77,
+            categories: [
+                {
+                    id: 'combos', name: 'Combos', emoji: '🔥',
+                    items: [
+                        { id: 'c1', name: 'Combo 1', desc: '1 Salchipapa personal + 3 Perros con queso amarillo + Bebida.', price: 13.00, available: true },
+                        { id: 'c2', name: 'Combo 2', desc: '2 Pepitos crispy + Papas fritas + Bebida.', price: 18.00, available: true },
+                        { id: 'c3', name: 'Combo 3', desc: '2 Hamburguesas de Pollo grandes + Papas fritas + Bebida.', price: 15.00, available: true },
+                        { id: 'c4', name: 'Combo 4', desc: '2 Hamburguesas a tu elección + Tenders + Bebida.', price: 15.00, available: true },
+                        { id: 'c5', name: 'Combo 5', desc: '3 Perros especiales + Bebida.', price: 10.00, available: true },
+                        { id: 'c6', name: 'Combo 6', desc: '2 Hamburguesas crispy grande + Salchipapa mediana + Bebida.', price: 25.00, available: true },
+                        { id: 'c7', name: 'Combo 7', desc: '1 Salchipapa personal + 1 Pepito + Bebida.', price: 16.00, available: true },
+                        { id: 'c8', name: 'Combo 8', desc: '4 Perros jumbos + Tenders + Bebida.', price: 16.00, available: true },
+                        { id: 'c9', name: 'Combo 9', desc: '1 Salchipapa personal + 1 Perro Mixto + 1 Hamburguesa de Pollo.', price: 17.00, available: true },
+                        { id: 'c10', name: 'Combo 10', desc: '4 Hamburguesas Pollo crispy o a la plancha + Papas fritas + Bebida.', price: 20.00, available: true },
+                        { id: 'c11', name: 'Combo 11', desc: '4 Enrrollados + Bebida.', price: 20.00, available: true },
+                        { id: 'c12', name: 'Combo 12', desc: '3 Cheese Burger + Papas fritas + Bebida 1Lt.', price: 15.00, available: true }
+                    ]
+                },
+                {
+                    id: 'perros', name: 'Perros Calientes', emoji: '🌭',
+                    items: [
+                        { id: 'p1', name: 'Sencillo', desc: 'Pan, salchicha de pollo, lechuga, cebolla y queso de año.', price: 2.00, available: true },
+                        { id: 'p2', name: 'Doble Salchicha', desc: 'Pan, doble salchicha de pollo, lechuga, cebolla y queso de año.', price: 3.00, available: true },
+                        { id: 'p3', name: 'Perro con Huevo', desc: 'Pan, salchicha de pollo, huevo, lechuga, cebolla y queso de año.', price: 3.00, available: true },
+                        { id: 'p4', name: 'Doble Salchicha con Huevo', desc: 'Pan, doble salchicha de pollo, huevo, lechuga, cebolla y queso de año.', price: 3.50, available: true },
+                        { id: 'p5', name: 'Perro Especial', desc: 'Pan, doble salchicha, lechuga, cebolla, queso amarillo y tocineta.', price: 4.00, available: true },
+                        { id: 'p6', name: 'Perro Crispy', desc: 'Pan, salchicha, pollo crispy, lechuga, cebolla, queso amarillo y tocineta.', price: 6.00, available: true },
+                        { id: 'p7', name: 'Perro Mixto', desc: 'Pan, salchicha, pollo, carne, queso amarillo, tocineta, maíz, lechuga y cebolla.', price: 6.00, available: true },
+                        { id: 'p8', name: 'Perro Mixto + Papas Francesas', desc: 'Pan, salchicha, pollo, carne, queso amarillo, tocineta, maíz, lechuga, cebolla y papas francesas.', price: 7.50, available: true },
+                        { id: 'p9', name: 'Perro Salchifresh', desc: 'Pan, salchicha, chuleta ahumada, pollo, carne, lechuga, cebolla, maíz, tocineta, queso amarillo y papas francesas.', price: 9.50, available: true }
+                    ]
+                },
+                {
+                    id: 'hamburguesas', name: 'Hamburguesas', emoji: '🍔',
+                    items: [
+                        { id: 'h1', name: 'Cheese Burger', desc: 'Pan brioche, carne redonda de primera, queso facilita, tocineta, tomate, cebolla, lechuga, papitas y papas francesas.', price: 8.00, available: true },
+                        { id: 'h2', name: 'Doble Carne', desc: 'Pan brioche, doble carne redonda de primera, queso facilita, tocineta, tomate, cebolla, lechuga, papitas y papas francesas.', price: 8.00, available: true },
+                        { id: 'h3', name: 'Pollo Crispy', desc: 'Pan brioche, 200 gr de pollo crispy, queso amarillo, tocineta, tomate, cebolla, lechuga, papitas y papas francesas.', price: 9.00, available: true },
+                        { id: 'h4', name: 'Pollo Milanesa', desc: 'Pan brioche, 200 gr de milanesa de pollo, queso amarillo, tocineta, tomate, cebolla, lechuga, papitas y papas francesas.', price: 7.00, available: true },
+                        { id: 'h5', name: 'Mixto', desc: 'Pan brioche, 200 gr de pollo y carne, queso amarillo, tocineta, tomate, cebolla, lechuga, papitas y papas francesas.', price: 7.00, available: true },
+                        { id: 'h6', name: 'Burger Fresh', desc: 'Pan brioche, carne redonda, milanesa de pollo a la plancha o crispy, chuleta ahumada, queso amarillo, tocineta, tomate, cebolla, lechuga, papitas y papas francesas.', price: 9.00, available: true }
+                    ]
+                },
+                {
+                    id: 'salchipapas', name: 'Salchipapas', emoji: '🍟',
+                    items: [
+                        { id: 's1', name: 'Clásica', desc: 'Papas francesas, salchichas, papitas cabello de ángel, queso amarillo y tocineta.', price: 5.50, available: true },
+                        { id: 's2', name: 'Pequeña', desc: 'Papas francesas, salchichas, pollo, carne, papitas cabello de ángel y queso amarillo.', price: 7.00, available: true },
+                        { id: 's3', name: 'Pequeña + Chuleta Ahumada', desc: 'Salchipapa pequeña con chuleta ahumada.', price: 9.00, available: true },
+                        { id: 's4', name: 'Mediana', desc: 'Papas francesas, salchichas, pollo, carne, chorizo ahumado, papitas cabello de ángel, queso amarillo, maíz y tocineta.', price: 9.00, available: true },
+                        { id: 's5', name: 'Mediana + Chuleta Ahumada', desc: 'Salchipapa mediana con chuleta ahumada.', price: 11.00, available: true },
+                        { id: 's6', name: 'Grande', desc: 'Papas francesas, salchichas, pollo, carne, chorizo ahumado, papitas cabello de ángel, queso amarillo, maíz y tocineta.', price: 12.00, available: true },
+                        { id: 's7', name: 'Grande + Chuleta Ahumada', desc: 'Salchipapa grande con chuleta ahumada.', price: 14.00, available: true },
+                        { id: 's8', name: 'Familiar (4 personas)', desc: 'Papas francesas, salchichas, pollo, carne, chorizo ahumado, papitas cabello de ángel, queso amarillo, maíz y tocineta.', price: 12.00, available: true },
+                        { id: 's9', name: 'Familiar + Chuleta Ahumada', desc: 'Salchipapa familiar con chuleta ahumada.', price: 20.00, available: true },
+                        { id: 's10', name: 'XXL Familiar (4-5 personas)', desc: 'Papas francesas, salchichas, pollo, carne, chorizo ahumado, papitas cabello de ángel, queso amarillo, maíz y tocineta.', price: 30.00, available: true },
+                        { id: 's11', name: 'XXL Familiar + Chuleta Ahumada', desc: 'Salchipapa XXL familiar con chuleta ahumada.', price: 32.00, available: true },
+                        { id: 's12', name: 'Adicional (Ración Papas Francesas)', desc: 'Ración extra de papas francesas.', price: 3.00, available: true }
+                    ]
+                },
+                {
+                    id: 'pepitos', name: 'Pepitos', emoji: '🥖',
+                    items: [
+                        { id: 'pep1', name: 'Pepito 30 cm', desc: 'Pan, pollo y carne, queso amarillo, tocineta, maíz, cebolla, lechuga, papitas y papas francesas.', price: 10.00, available: true },
+                        { id: 'pep2', name: 'Pepito 30 cm + Chuleta Ahumada', desc: 'Pepito de 30 cm con chuleta ahumada.', price: 12.00, available: true },
+                        { id: 'pep3', name: 'Pepito 45 cm', desc: 'Pan, pollo y carne, queso amarillo, tocineta, maíz, cebolla, lechuga, papitas y papas francesas.', price: 15.00, available: true },
+                        { id: 'pep4', name: 'Pepito 45 cm + Chuleta Ahumada', desc: 'Pepito de 45 cm con chuleta ahumada.', price: 17.00, available: true },
+                        { id: 'pep5', name: 'Pepito 60 cm', desc: 'Pan, pollo y carne, queso amarillo, tocineta, maíz, cebolla, lechuga, papitas y papas francesas.', price: 18.00, available: true },
+                        { id: 'pep6', name: 'Pepito 60 cm + Chuleta Ahumada', desc: 'Pepito de 60 cm con chuleta ahumada.', price: 20.00, available: true },
+                        { id: 'pep7', name: 'Pepito 1 Metro', desc: 'Pan, pollo y carne, queso amarillo, tocineta, maíz, cebolla, lechuga, papitas y papas francesas.', price: 32.00, available: true },
+                        { id: 'pep8', name: 'Pepito 1 Metro + Chuleta Ahumada', desc: 'Pepito de 1 metro con chuleta ahumada.', price: 35.00, available: true }
+                    ]
+                },
+                {
+                    id: 'extras', name: 'Enrrollados, Tenders y Patacón', emoji: '🌯',
+                    items: [
+                        { id: 'e1', name: 'Enrrollado (Mixto, Pollo, Pollo Crispy)', desc: 'Pan árabe, queso amarillo, tocineta, maíz, tomate, cebolla y lechuga.', price: 6.50, available: true },
+                        { id: 'e2', name: 'Enrrollado + Chuleta Ahumada', desc: 'Enrrollado con chuleta ahumada.', price: 7.50, available: true },
+                        { id: 't1', name: 'Tenders Personal', desc: 'Milanesa de pollo en tiras empanizadas con papas fritas y ensalada.', price: 7.00, available: true },
+                        { id: 't2', name: 'Tenders Familiar', desc: 'Milanesa de pollo en tiras empanizadas con papas fritas y ensalada.', price: 18.00, available: true },
+                        { id: 'pat1', name: 'Patacón', desc: 'Pollo, carne, queso amarillo, tocineta, tomate, cebolla y lechuga.', price: 7.00, available: true }
+                    ]
+                },
+                {
+                    id: 'bebidas', name: 'Bebidas', emoji: '🥤',
+                    items: [
+                        { id: 'b1', name: 'Refresco 355ml', desc: 'Lata o botella personal fría.', price: 1.00, available: true },
+                        { id: 'b2', name: 'Refresco 1Lt', desc: 'Botella de 1 litro.', price: 2.00, available: true },
+                        { id: 'b3', name: 'Refresco 1.5Lt', desc: 'Botella de 1.5 litros.', price: 3.00, available: true },
+                        { id: 'b4', name: 'Refresco 2Lt', desc: 'Botella de 2 litros.', price: 4.00, available: true },
+                        { id: 'b5', name: 'Tea 400ml', desc: 'Té frío personal 400ml.', price: 1.00, available: true },
+                        { id: 'b6', name: 'Tea 1.5Lt', desc: 'Té frío familiar 1.5 litros.', price: 2.50, available: true }
+                    ]
+                }
+            ]
+        };
+
+        let appState = loadState();
+        let cart = {};
+        let deliveryType = 'Delivery GRATIS';
+        let isAdminLoggedIn = false;
+        let pendingLogoAction = null;
+        let titleClickCount = 0;
+        let titleClickTimer = null;
+        let toastTimer = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.categories) && typeof parsed.bcvRate === 'number') return parsed;
+                }
+            } catch (_) {}
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function saveState(msg) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (_) {}
+            updateBcvDisplay();
+            renderMenu();
+            updateCartUI();
+            if (isAdminLoggedIn) renderAdminProducts();
+            if (msg) showToast(msg);
+        }
+
+        function formatUSD(v) { return `$${Number(v || 0).toFixed(2)}`; }
+        function formatBs(v) {
+            return `Bs. ${(Number(v || 0) * appState.bcvRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function updateBcvDisplay() {
+            const el = document.getElementById('bcv-rate-display');
+            if (el) el.textContent = `${appState.bcvRate.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs`;
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+        }
+
+        // ==================== LOGOS ====================
+        function applySavedLogo() {
+            let customLogo = '';
+            try { customLogo = localStorage.getItem(LOGO_KEY) || ''; } catch (_) {}
+            ['splash', 'hero', 'admin'].forEach(prefix => {
+                const img = document.getElementById(`${prefix}-logo-img`);
+                const txt = document.getElementById(`${prefix}-logo-text`);
+                if (!img || !txt) return;
+                if (customLogo) {
+                    img.src = customLogo;
+                    img.classList.remove('hidden');
+                    txt.classList.add('hidden');
+                } else {
+                    img.classList.add('hidden');
+                    txt.classList.remove('hidden');
+                }
+            });
+        }
+
+        // ==================== HORARIO EN VIVO (America/Caracas) ====================
+        function updateOpenStatus() {
+            const badge = document.getElementById('open-status-badge');
+            const dot = document.getElementById('open-status-dot');
+            const text = document.getElementById('open-status-text');
+            if (!badge || !dot || !text) return;
+            try {
+                const parts = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'America/Caracas', hour: '2-digit', minute: '2-digit', hour12: false
+                }).formatToParts(new Date());
+                const totalMin = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10) * 60 + parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+                const isOpen = totalMin >= (16 * 60 + 30) && totalMin <= (23 * 60 + 30);
+                if (isOpen) {
+                    badge.className = 'inline-flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-700/70 text-xs px-3.5 py-1.5 rounded-full text-emerald-300 font-semibold';
+                    dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                    text.textContent = 'Abierto';
+                } else {
+                    badge.className = 'inline-flex items-center gap-1.5 bg-red-950/60 border border-red-800/70 text-xs px-3.5 py-1.5 rounded-full text-red-300 font-semibold';
+                    dot.className = 'w-2 h-2 rounded-full bg-red-500';
+                    text.textContent = 'Cerrado';
+                }
+            } catch (_) {}
+        }
+
+        // ==================== PROMO PERROS CALIENTES ====================
+        function countHotDogsInCart() {
+            const perrosCat = appState.categories.find(c => c.id === 'perros');
+            if (!perrosCat) return 0;
+            return perrosCat.items.reduce((sum, item) => sum + (cart[item.id] || 0), 0);
+        }
+
+        // ==================== MENÚ PÚBLICO ====================
+        function renderCategories() {
+            const tabs = document.getElementById('category-tabs');
+            tabs.innerHTML = appState.categories.map((cat, idx) => `
+                <button type="button" onclick="scrollToCategory('${cat.id}')" id="tab-${cat.id}"
+                    class="cat-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wide flex items-center gap-1.5 transition border ${idx === 0 ? 'bg-brand-yellow text-black border-brand-yellow' : 'bg-[#16161a] text-neutral-300 border-white/10 hover:border-white/25'}">
+                    <span>${cat.emoji}</span><span>${cat.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function scrollToCategory(catId) {
+            const el = document.getElementById(`cat-${catId}`);
+            if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 78), behavior: 'smooth' });
+            setActiveCategoryTab(catId);
+        }
+
+        function setActiveCategoryTab(catId) {
+            const tabsContainer = document.getElementById('category-tabs');
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                btn.className = 'cat-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wide flex items-center gap-1.5 transition border bg-[#16161a] text-neutral-300 border-white/10 hover:border-white/25';
+            });
+            const active = document.getElementById(`tab-${catId}`);
+            if (active) {
+                active.className = 'cat-tab shrink-0 px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wide flex items-center gap-1.5 transition border bg-brand-yellow text-black border-brand-yellow';
+                if (tabsContainer) {
+                    const targetLeft = active.offsetLeft - (tabsContainer.clientWidth / 2) + (active.clientWidth / 2);
+                    tabsContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                }
+            }
+        }
+
+        let currentActiveCatId = '';
+        let scrollSpyTicking = false;
+        function updateActiveCategoryOnScroll() {
+            const pubView = document.getElementById('view-public');
+            if (!pubView || pubView.classList.contains('hidden')) return;
+            const sections = appState.categories
+                .map(c => document.getElementById(`cat-${c.id}`))
+                .filter(Boolean);
+            if (!sections.length) return;
+
+            const scrollPos = window.scrollY + 130;
+            let activeId = sections[0].id.replace('cat-', '');
+            for (const sec of sections) {
+                if (sec.offsetTop <= scrollPos) {
+                    activeId = sec.id.replace('cat-', '');
+                }
+            }
+            if (activeId !== currentActiveCatId) {
+                currentActiveCatId = activeId;
+                setActiveCategoryTab(activeId);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!scrollSpyTicking) {
+                window.requestAnimationFrame(() => {
+                    updateActiveCategoryOnScroll();
+                    scrollSpyTicking = false;
+                });
+                scrollSpyTicking = true;
+            }
+        }, { passive: true });
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = appState.categories.map(cat => `
+                <section id="cat-${cat.id}" class="space-y-3.5 scroll-mt-24">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-brand-yellow flex items-center gap-2">
+                            <span>${cat.emoji}</span>
+                            <span>${cat.name}</span>
+                        </h2>
+                        <span class="text-xs font-bold text-neutral-400 bg-[#16161a] border border-white/10 px-2.5 py-1 rounded-full">${cat.items.length}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        ${cat.items.map(item => {
+                            const isAvail = item.available !== false;
+                            const qty = cart[item.id] || 0;
+                            return `
+                                <article class="bg-[#16161a]/95 border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-3 ${isAvail ? '' : 'opacity-60'}">
+                                    <div class="flex items-start gap-3">
+                                        ${item.photo ? `
+                                            <div class="w-20 h-20 rounded-xl bg-neutral-900 border border-white/10 overflow-hidden shrink-0">
+                                                <img src="${item.photo}" alt="${item.name}" class="w-full h-full object-cover">
+                                            </div>
+                                        ` : ''}
+                                        <div class="flex-1 min-w-0 space-y-1">
+                                            <div class="flex items-start justify-between gap-2">
+                                                <h3 class="font-bold text-base text-white leading-snug">${item.name}</h3>
+                                                ${isAvail ? '' : '<span class="shrink-0 px-2 py-0.5 rounded-full bg-red-950/80 border border-red-700/70 text-red-300 text-[10px] font-bold uppercase">Agotado</span>'}
+                                            </div>
+                                            ${item.desc ? `<p class="text-xs text-neutral-400 leading-relaxed">${item.desc}</p>` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-end justify-between pt-2.5 border-t border-white/10">
+                                        <div>
+                                            <span class="block text-[10px] uppercase tracking-wider text-neutral-500 font-bold">Precio</span>
+                                            <span class="font-display text-xl font-bold text-brand-yellow leading-tight">${formatUSD(item.price)}</span>
+                                            <span class="block text-[11px] text-neutral-400">${formatBs(item.price)}</span>
+                                        </div>
+                                        ${!isAvail
+                                            ? `<span class="text-xs font-bold text-red-400">No disponible</span>`
+                                            : qty > 0
+                                                ? `<div class="flex items-center bg-neutral-900 border border-brand-yellow/60 rounded-xl overflow-hidden">
+                                                    <button type="button" onclick="changeCartQty('${item.id}', -1)" class="w-9 h-9 font-bold text-white hover:text-brand-yellow">-</button>
+                                                    <span class="w-7 text-center text-sm font-bold text-brand-yellow">${qty}</span>
+                                                    <button type="button" onclick="addToCart('${item.id}')" class="w-9 h-9 font-bold text-white hover:text-brand-yellow">+</button>
+                                                </div>`
+                                                : `<button type="button" onclick="addToCart('${item.id}')" class="w-10 h-10 rounded-xl bg-brand-yellow hover:bg-brand-yellowHover text-black flex items-center justify-center font-bold shadow-md transition active:scale-95" aria-label="Agregar ${item.name}">
+                                                    <i data-lucide="plus" class="w-5 h-5"></i>
+                                                </button>`
+                                        }
+                                    </div>
+                                </article>
+                            `;
+                        }).join('')}
+                    </div>
+                </section>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ==================== CARRITO, CASHEA & PAGO MÓVIL ====================
+        function findItemById(id) {
+            for (const cat of appState.categories) {
+                const found = cat.items.find(i => i.id === id);
+                if (found) return { cat, item: found };
+            }
+            return null;
+        }
+
+        function addToCart(id) {
+            const res = findItemById(id);
+            if (!res || res.item.available === false) return;
+            cart[id] = (cart[id] || 0) + 1;
+            renderMenu();
+            updateCartUI();
+            if (res.cat.id === 'perros') {
+                const hd = countHotDogsInCart();
+                showToast(hd >= 5 ? '🎉 ¡Desbloqueaste 1 bebida 1Lt GRATIS!' : `🌭 Llevas ${hd}/5 para 1Lt GRATIS`);
+            } else {
+                showToast(`Agregado: ${res.item.name}`);
+            }
+        }
+
+        function changeCartQty(id, delta) {
+            const next = (cart[id] || 0) + delta;
+            if (next <= 0) delete cart[id];
+            else cart[id] = next;
+            renderMenu();
+            updateCartUI();
+        }
+
+        function getCartTotals() {
+            let count = 0, usd = 0;
+            Object.entries(cart).forEach(([id, qty]) => {
+                const res = findItemById(id);
+                if (res && qty > 0) {
+                    count += qty;
+                    usd += res.item.price * qty;
+                }
+            });
+            return { count, usd };
+        }
+
+        function updateCartUI() {
+            const { count, usd } = getCartTotals();
+            const bsStr = formatBs(usd);
+            const bar = document.getElementById('cart-bar');
+            if (count > 0) {
+                bar.classList.remove('hidden');
+                document.getElementById('cart-bar-count').textContent = String(count);
+                document.getElementById('cart-bar-usd').textContent = formatUSD(usd);
+                document.getElementById('cart-bar-bs').textContent = bsStr;
+            } else {
+                bar.classList.add('hidden');
+            }
+
+            document.getElementById('drawer-total-usd').textContent = formatUSD(usd);
+            document.getElementById('drawer-total-bs').textContent = bsStr;
+            document.getElementById('pago-movil-amount-bs').textContent = bsStr;
+
+            const hd = countHotDogsInCart();
+            const promoBox = document.getElementById('cart-hotdog-promo');
+            if (hd >= 5) {
+                promoBox.className = 'rounded-xl p-3 text-xs font-bold border bg-emerald-950/60 border-emerald-600/70 text-emerald-300';
+                promoBox.textContent = `🎉 ¡Promo desbloqueada! Llevas ${hd} perros: ¡bebida de 1Lt GRATIS!`;
+            } else if (hd >= 1) {
+                promoBox.className = 'rounded-xl p-3 text-xs font-bold border bg-red-950/50 border-brand-yellow/60 text-brand-yellow';
+                promoBox.textContent = `🔥 Promo 5 perros + bebida 1Lt GRATIS · Llevas ${hd}/5 (faltan ${5 - hd}).`;
+            } else {
+                promoBox.className = 'hidden';
+            }
+
+            const list = document.getElementById('cart-items-list');
+            const entries = Object.entries(cart);
+            if (entries.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-neutral-400 text-sm">Tu pedido está vacío.</div>`;
+            } else {
+                list.innerHTML = entries.map(([id, qty]) => {
+                    const res = findItemById(id);
+                    if (!res) return '';
+                    return `
+                        <div class="bg-[#16161a] border border-white/10 rounded-xl p-3 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <h5 class="font-bold text-sm text-white truncate">${res.item.name}</h5>
+                                <p class="text-xs font-bold text-brand-yellow">${formatUSD(res.item.price * qty)} <span class="text-[10px] font-normal text-neutral-400">(${formatBs(res.item.price * qty)})</span></p>
+                            </div>
+                            <div class="flex items-center bg-neutral-900 border border-neutral-700 rounded-lg shrink-0">
+                                <button type="button" onclick="changeCartQty('${id}', -1)" class="w-7 h-7 text-sm font-bold hover:text-brand-yellow">-</button>
+                                <span class="w-6 text-center text-xs font-bold">${qty}</span>
+                                <button type="button" onclick="changeCartQty('${id}', 1)" class="w-7 h-7 text-sm font-bold hover:text-brand-yellow">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            handlePaymentChange();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function handlePaymentChange() {
+            const method = document.getElementById('cust-payment').value;
+            const pmSec = document.getElementById('pago-movil-section');
+            const caSec = document.getElementById('cashea-section');
+            const statusBox = document.getElementById('cashea-status-box');
+            const btn = document.getElementById('confirm-order-btn');
+            const { usd } = getCartTotals();
+
+            pmSec.classList.toggle('hidden', !method.startsWith('Pago Móvil'));
+            caSec.classList.toggle('hidden', method !== 'Cashea');
+
+            if (method === 'Cashea') {
+                if (usd < 15.00) {
+                    statusBox.className = 'rounded-xl p-3 text-xs font-semibold border bg-amber-950/60 border-amber-500/70 text-amber-200';
+                    statusBox.textContent = `Te faltan ${formatUSD(15.00 - usd)} para la compra mínima ($15.00) con Cashea.`;
+                    btn.disabled = true;
+                    btn.className = 'w-full bg-neutral-700 text-neutral-400 font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 text-base cursor-not-allowed opacity-75';
+                } else {
+                    statusBox.className = 'rounded-xl p-3 text-xs font-semibold border bg-emerald-950/70 border-emerald-600/70 text-emerald-300';
+                    statusBox.textContent = '¡Aplica para Cashea! Inicial y cuotas sin interés.';
+                    btn.disabled = false;
+                    btn.className = 'w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 text-base shadow-lg transition active:scale-[0.98]';
+                }
+            } else {
+                btn.disabled = false;
+                btn.className = 'w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 text-base shadow-lg transition active:scale-[0.98]';
+            }
+        }
+
+        function setDeliveryType(type) {
+            deliveryType = type;
+            const btnDel = document.getElementById('btn-delivery');
+            const btnPick = document.getElementById('btn-pickup');
+            if (!btnDel || !btnPick) return;
+
+            if (type === 'Delivery GRATIS') {
+                btnDel.className = 'border-2 border-brand-yellow bg-brand-yellow/10 text-white rounded-xl py-2.5 px-3 text-xs font-bold flex flex-col items-center gap-1 transition';
+                btnPick.className = 'border-2 border-neutral-700 bg-neutral-900 text-neutral-400 rounded-xl py-2.5 px-3 text-xs font-bold flex flex-col items-center gap-1 transition';
+            } else {
+                btnPick.className = 'border-2 border-brand-yellow bg-brand-yellow/10 text-white rounded-xl py-2.5 px-3 text-xs font-bold flex flex-col items-center gap-1 transition';
+                btnDel.className = 'border-2 border-neutral-700 bg-neutral-900 text-neutral-400 rounded-xl py-2.5 px-3 text-xs font-bold flex flex-col items-center gap-1 transition';
+            }
+        }
+
+        function sendOrderWhatsApp() {
+            const { count, usd } = getCartTotals();
+            if (count === 0) return showToast('Agrega al menos un producto');
+            const method = document.getElementById('cust-payment').value;
+            if (method === 'Cashea' && usd < 15.00) return showToast('Compra mínima Cashea: $15.00');
+            const refEl = document.getElementById('cust-ref');
+            const ref = refEl ? refEl.value.trim().replace(/[^0-9]/g, '') : '';
+            if (method.startsWith('Pago Móvil') && ref && ref.length !== 4) {
+                return showToast('La referencia debe tener 4 dígitos');
+            }
+
+            const lines = ['*NUEVO PEDIDO - SALCHIFRESH*', ''];
+            Object.entries(cart).forEach(([id, qty]) => {
+                const res = findItemById(id);
+                if (res) lines.push(`• ${qty}x ${res.item.name} (${formatUSD(res.item.price * qty)})`);
+            });
+            if (countHotDogsInCart() >= 5) lines.push('', '🎁 *PROMO APLICADA:* ¡1 bebida 1Lt GRATIS!');
+            lines.push(
+                '',
+                `*Total:* ${formatUSD(usd)} (${formatBs(usd)})`,
+                `*Entrega:* ${deliveryType}`,
+                `*Método de pago:* ${method}`,
+                ...(method.startsWith('Pago Móvil') && ref ? [`*Referencia:* ${ref}`] : [])
+            );
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+
+            // Mostrar botón de calificación después de realizar el pedido
+            const rateBtn = document.getElementById('post-order-rate-btn');
+            if (rateBtn) rateBtn.classList.remove('hidden');
+        }
+
+        // ==================== CALIFICACIÓN DE LA COMIDA ====================
+        let selectedRating = 0;
+        const RATING_LABELS = {
+            1: '😞 Muy mala',
+            2: '😕 Regular',
+            3: '😊 Buena',
+            4: '😋 ¡Muy buena!',
+            5: '🤩 ¡Excelente!'
+        };
+
+        function openRatingModal() {
+            selectedRating = 0;
+            document.getElementById('rating-comment').value = '';
+            document.getElementById('rating-label').textContent = 'Toca una estrella para calificar';
+            document.querySelectorAll('.rating-star').forEach(btn => {
+                btn.className = 'rating-star text-3xl text-neutral-600 transition transform hover:scale-110';
+            });
+            const m = document.getElementById('rating-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeRatingModal() {
+            const m = document.getElementById('rating-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function setRating(stars) {
+            selectedRating = stars;
+            document.getElementById('rating-label').textContent = RATING_LABELS[stars] || '';
+            document.querySelectorAll('.rating-star').forEach(btn => {
+                const s = parseInt(btn.dataset.star, 10);
+                btn.className = s <= stars
+                    ? 'rating-star text-3xl text-brand-yellow scale-110 transition transform hover:scale-110'
+                    : 'rating-star text-3xl text-neutral-600 transition transform hover:scale-110';
+            });
+        }
+
+        function submitRating() {
+            if (!selectedRating) return showToast('Selecciona al menos 1 estrella');
+            const comment = document.getElementById('rating-comment').value.trim();
+            const starsText = '⭐'.repeat(selectedRating);
+            const msg = [
+                '*CALIFICACIÓN - SALCHIFRESH*',
+                `Puntuación: ${starsText} (${selectedRating}/5)`,
+                ...(comment ? [`Comentario: ${comment}`] : [])
+            ].join('\n');
+            closeRatingModal();
+            showToast('¡Gracias por tu calificación!');
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function openCartDrawer() {
+            const d = document.getElementById('cart-drawer');
+            d.classList.remove('hidden');
+            d.classList.add('flex');
+            updateCartUI();
+        }
+        function closeCartDrawer() {
+            const d = document.getElementById('cart-drawer');
+            d.classList.add('hidden');
+            d.classList.remove('flex');
+        }
+        function openCasheaInfoModal() {
+            const m = document.getElementById('cashea-info-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeCasheaInfoModal() {
+            const m = document.getElementById('cashea-info-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // ==================== ACCESO OCULTO Y PANEL ADMIN ====================
+        function isAdminRoute() {
+            return window.location.hash === '#admin' || window.location.pathname.endsWith('admin.html');
+        }
+
+        function handleTitleTripleClick() {
+            titleClickCount++;
+            clearTimeout(titleClickTimer);
+            if (titleClickCount >= 3) {
+                titleClickCount = 0;
+                switchView('admin');
+                return;
+            }
+            titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 600);
+        }
+
+        function switchView(view) {
+            const pub = document.getElementById('view-public');
+            const adm = document.getElementById('view-admin');
+            if (view === 'admin') {
+                pub.classList.add('hidden');
+                adm.classList.remove('hidden');
+                if (window.location.hash !== '#admin') {
+                    try { history.replaceState(null, '', '#admin'); } catch (_) {}
+                }
+                if (isAdminLoggedIn) {
+                    document.getElementById('admin-bcv-input').value = appState.bcvRate.toFixed(2);
+                    renderAdminProducts();
+                }
+            } else {
+                adm.classList.add('hidden');
+                pub.classList.remove('hidden');
+                if (window.location.hash === '#admin') {
+                    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+                }
+                renderMenu();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value.trim();
+            const err = document.getElementById('login-error');
+            if (u === 'admin' && p === ADMIN_PIN) {
+                err.classList.add('hidden');
+                isAdminLoggedIn = true;
+                document.getElementById('admin-login-gate').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                document.getElementById('admin-bcv-input').value = appState.bcvRate.toFixed(2);
+                applySavedLogo();
+                renderAdminProducts();
+                if (window.lucide) lucide.createIcons();
+            } else {
+                err.textContent = 'Usuario o clave incorrectos.';
+                err.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('admin-login-gate').classList.remove('hidden');
+            switchView('public');
+        }
+
+        function saveAdminBcvRate() {
+            const val = parseFloat(document.getElementById('admin-bcv-input').value);
+            if (!val || val <= 0) return showToast('Ingresa una tasa válida');
+            appState.bcvRate = val;
+            saveState('Tasa BCV actualizada');
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-products-list');
+            const rows = [];
+            appState.categories.forEach(cat => {
+                cat.items.forEach(item => rows.push({ cat, item }));
+            });
+            list.innerHTML = rows.map(({ cat, item }) => {
+                const avail = item.available !== false;
+                return `
+                    <div class="bg-[#16161a]/95 border border-white/10 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-start gap-3">
+                            <div class="flex flex-col items-center gap-1.5 shrink-0">
+                                <div class="w-16 h-16 rounded-xl bg-neutral-900 border border-neutral-700 overflow-hidden flex items-center justify-center">
+                                    ${item.photo
+                                        ? `<img src="${item.photo}" alt="${item.name}" class="w-full h-full object-cover">`
+                                        : `<span class="text-2xl">${cat.emoji}</span>`
+                                    }
+                                </div>
+                                <label class="cursor-pointer bg-brand-turquoise/15 hover:bg-brand-turquoise/25 border border-brand-turquoise/40 text-brand-turquoise text-[10px] font-bold px-2 py-1 rounded-lg transition whitespace-nowrap">
+                                    Subir Foto
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleAdminProductPhoto('${cat.id}', '${item.id}', event)">
+                                </label>
+                                ${item.photo ? `
+                                    <button type="button" onclick="removeAdminProductPhoto('${cat.id}', '${item.id}')"
+                                        class="text-[10px] text-red-400 hover:text-red-300 font-semibold">
+                                        Quitar foto
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <div class="flex-1 min-w-0 space-y-2">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">${cat.emoji} ${cat.name}</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <input type="text" id="adm-name-${item.id}" value="${item.name.replace(/"/g, '&quot;')}" maxlength="60"
+                                        class="sm:col-span-2 bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-lg px-2.5 py-1.5 text-sm font-bold text-white focus:outline-none">
+                                    <div class="relative">
+                                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-yellow">$</span>
+                                        <input type="number" step="0.1" min="0" id="adm-price-${item.id}" value="${Number(item.price).toFixed(2)}"
+                                            class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-lg pl-6 pr-2 py-1.5 text-sm font-bold text-brand-yellow focus:outline-none">
+                                    </div>
+                                </div>
+                                <textarea id="adm-desc-${item.id}" rows="2" maxlength="160"
+                                    class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-lg px-2.5 py-1.5 text-xs text-neutral-300 focus:outline-none resize-none">${item.desc || ''}</textarea>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="toggleAdminAvailability('${cat.id}', '${item.id}')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${avail ? 'bg-emerald-950/70 border-emerald-700/70 text-emerald-300' : 'bg-red-950/70 border-red-700/70 text-red-300'}">
+                                    ${avail ? '✓ Disponible' : '✕ Agotado'}
+                                </button>
+                                <button type="button" onclick="deleteAdminProduct('${cat.id}', '${item.id}')"
+                                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-red-950/60 border border-neutral-700 hover:border-red-700/60 text-neutral-400 hover:text-red-300 transition flex items-center gap-1">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    <span>Eliminar</span>
+                                </button>
+                            </div>
+                            <button type="button" onclick="saveAdminProduct('${cat.id}', '${item.id}')"
+                                class="bg-brand-turquoise hover:opacity-90 text-black font-bold text-xs px-3.5 py-1.5 rounded-lg transition active:scale-95">
+                                Guardar cambios
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function saveAdminProduct(catId, itemId) {
+            const item = appState.categories.find(c => c.id === catId)?.items.find(i => i.id === itemId);
+            if (!item) return;
+            const name = document.getElementById(`adm-name-${itemId}`).value.trim();
+            const desc = document.getElementById(`adm-desc-${itemId}`).value.trim();
+            const val = parseFloat(document.getElementById(`adm-price-${itemId}`).value);
+            if (!name || isNaN(val) || val < 0) return showToast('Revisa el nombre y el precio');
+            item.name = name;
+            item.desc = desc;
+            item.price = val;
+            saveState('Producto actualizado');
+        }
+
+        function handleAdminProductPhoto(catId, itemId, event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const item = appState.categories.find(c => c.id === catId)?.items.find(i => i.id === itemId);
+            if (!item) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                item.photo = ev.target.result;
+                saveState('Foto actualizada');
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function removeAdminProductPhoto(catId, itemId) {
+            const item = appState.categories.find(c => c.id === catId)?.items.find(i => i.id === itemId);
+            if (!item) return;
+            item.photo = '';
+            saveState('Foto eliminada');
+        }
+
+        function deleteAdminProduct(catId, itemId) {
+            const cat = appState.categories.find(c => c.id === catId);
+            if (!cat) return;
+            cat.items = cat.items.filter(i => i.id !== itemId);
+            delete cart[itemId];
+            saveState('Producto eliminado');
+        }
+
+        function openAddProductModal() {
+            const m = document.getElementById('add-product-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeAddProductModal() {
+            const m = document.getElementById('add-product-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function handleAddProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-prod-name').value.trim();
+            const catId = document.getElementById('new-prod-cat').value;
+            const price = parseFloat(document.getElementById('new-prod-price').value);
+            const desc = document.getElementById('new-prod-desc').value.trim();
+            const photoFile = document.getElementById('new-prod-photo').files?.[0];
+            const cat = appState.categories.find(c => c.id === catId);
+            if (!cat || !name || isNaN(price) || price < 0) return showToast('Completa los datos requeridos');
+
+            const newItem = {
+                id: 'prod_' + Date.now(),
+                name,
+                desc,
+                price,
+                available: true,
+                photo: ''
+            };
+
+            const finish = () => {
+                cat.items.unshift(newItem);
+                document.getElementById('new-prod-name').value = '';
+                document.getElementById('new-prod-price').value = '';
+                document.getElementById('new-prod-desc').value = '';
+                document.getElementById('new-prod-photo').value = '';
+                closeAddProductModal();
+                saveState('Producto agregado');
+            };
+
+            if (photoFile) {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    newItem.photo = ev.target.result;
+                    finish();
+                };
+                reader.readAsDataURL(photoFile);
+            } else {
+                finish();
+            }
+        }
+
+        function toggleAdminAvailability(catId, itemId) {
+            const item = appState.categories.find(c => c.id === catId)?.items.find(i => i.id === itemId);
+            if (!item) return;
+            item.available = (item.available === false);
+            saveState(item.available ? 'Producto disponible' : 'Producto agotado');
+        }
+
+        // ==================== MODAL DE CLAVE PARA LOGO ====================
+        function openLogoPinModal(action) {
+            pendingLogoAction = action;
+            document.getElementById('logo-pin-input').value = '';
+            document.getElementById('logo-pin-error').classList.add('hidden');
+            document.getElementById('logo-modal-title').textContent = action === 'upload' ? 'Subir Logo' : 'Eliminar Logo';
+            const btn = document.getElementById('logo-modal-confirm-btn');
+            btn.className = action === 'upload'
+                ? 'bg-brand-turquoise text-black font-bold py-2.5 rounded-xl text-xs transition'
+                : 'bg-red-600 text-white font-bold py-2.5 rounded-xl text-xs transition';
+            const m = document.getElementById('logo-pin-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeLogoPinModal() {
+            pendingLogoAction = null;
+            const m = document.getElementById('logo-pin-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function confirmLogoPinAction(e) {
+            e.preventDefault();
+            const pin = document.getElementById('logo-pin-input').value.trim();
+            if (pin !== ADMIN_PIN) {
+                document.getElementById('logo-pin-error').classList.remove('hidden');
+                return;
+            }
+            const action = pendingLogoAction;
+            closeLogoPinModal();
+            if (action === 'upload') {
+                document.getElementById('admin-logo-input').click();
+            } else if (action === 'delete') {
+                try { localStorage.removeItem(LOGO_KEY); } catch (_) {}
+                applySavedLogo();
+                showToast('Logo eliminado');
+            }
+        }
+
+        function handleLogoUpload(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try { localStorage.setItem(LOGO_KEY, ev.target.result); } catch (_) { return showToast('Imagen muy pesada'); }
+                applySavedLogo();
+                showToast('Logo actualizado');
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+
+        // ==================== ATAJOS E INICIALIZACIÓN ====================
+        window.addEventListener('hashchange', () => switchView(isAdminRoute() ? 'admin' : 'public'));
+        window.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                switchView('admin');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applySavedLogo();
+            updateBcvDisplay();
+            renderCategories();
+            renderMenu();
+            updateOpenStatus();
+            if (isAdminRoute()) {
+                switchView('admin');
+                document.getElementById('splash-screen').classList.add('hidden');
+            } else {
+                setTimeout(() => {
+                    const splash = document.getElementById('splash-screen');
+                    splash.classList.add('splash-exit');
+                    setTimeout(() => splash.classList.add('hidden'), 480);
+                }, 1100);
+            }
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        async function connectLiveMenu() {
+            if (typeof __firebase_config === 'undefined') return;
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                const cred = (typeof __initial_auth_token !== 'undefined' && __initial_auth_token)
+                    ? await signInWithCustomToken(auth, __initial_auth_token)
+                    : await signInAnonymously(auth);
+
+                if (!cred.user) return;
+                const menuDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'menu_state', 'main');
+                onSnapshot(menuDocRef, (snap) => {
+                    if (!snap.exists()) return;
+                    const data = snap.data();
+                    if (typeof data.bcvRate === 'number') appState.bcvRate = data.bcvRate;
+                    if (Array.isArray(data.categories) && data.categories.length) {
+                        appState.categories = data.categories;
+                    }
+                    if (typeof data.logo === 'string') {
+                        try {
+                            if (data.logo) localStorage.setItem(LOGO_KEY, data.logo);
+                            else localStorage.removeItem(LOGO_KEY);
+                        } catch (_) {}
+                        applySavedLogo();
+                    }
+                    updateBcvDisplay();
+                    renderCategories();
+                    renderMenu();
+                    updateCartUI();
+                }, (err) => {
+                    console.error('Error escuchando menú en vivo:', err);
+                });
+            } catch (err) {
+                console.error('No se pudo conectar la sincronización en vivo:', err);
+            }
+        }
+
+        connectLiveMenu();
+    </script>
+</body>
+</html>
