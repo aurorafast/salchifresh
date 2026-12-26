@@ -194,8 +194,6 @@
                 </div>
             </div>
         </header>
-        </div>
-    </header>
 
         <!-- Pestaña Lateral Flotante de Cashea -->
         <button type="button" onclick="openCasheaInfoModal()" aria-label="Información de Cashea"
@@ -376,8 +374,7 @@
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label for="new-prod-cat" class="text-[11px] font-semibold text-neutral-400 block mb-1">Categoría *</label>
-                        <select id="new-prod-cat"
-                            class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+                        <select id="new-prod-cat" class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
                             <option value="combos">🔥 Combos</option>
                             <option value="perros">🌭 Perros Calientes</option>
                             <option value="hamburguesas">🍔 Hamburguesas</option>
@@ -389,24 +386,63 @@
                     </div>
                     <div>
                         <label for="new-prod-price" class="text-[11px] font-semibold text-neutral-400 block mb-1">Precio USD *</label>
-                        <input type="number" id="new-prod-price" required step="0.1" min="0" placeholder="5.00"
+                        <input type="number" id="new-prod-price" required step="0.1" min="0" placeholder="0.00"
                             class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
                     </div>
                 </div>
                 <div>
                     <label for="new-prod-desc" class="text-[11px] font-semibold text-neutral-400 block mb-1">Descripción</label>
-                    <textarea id="new-prod-desc" rows="2" maxlength="160" placeholder="Ingredientes o detalles..."
+                    <textarea id="new-prod-desc" rows="2" maxlength="160" placeholder="Ingredientes..."
                         class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand-turquoise rounded-xl px-3 py-2 text-sm text-white focus:outline-none resize-none"></textarea>
                 </div>
                 <div>
-                    <label for="new-prod-photo" class="text-[11px] font-semibold text-neutral-400 block mb-1">Foto del producto (opcional)</label>
+                    <label for="new-prod-photo" class="text-[11px] font-semibold text-neutral-400 block mb-1">Foto (opcional)</label>
                     <input type="file" id="new-prod-photo" accept="image/*"
                         class="w-full text-xs text-neutral-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-brand-turquoise/20 file:text-brand-turquoise file:font-bold">
                 </div>
-                <button type="submit" class="w-full bg-brand-turquoise hover:opacity-90 text-black font-bold py-2.5 rounded-xl text-sm transition active:scale-[0.98]">
-                    Guardar Producto
+                <button type="submit" class="w-full bg-brand-turquoise hover:opacity-90 text-black font-bold py-2.5 rounded-xl text-sm transition">
+                    Agregar Producto
                 </button>
             </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PERSONALIZAR INGREDIENTES ==================== -->
+    <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#16161a] border border-brand-yellow/40 rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl animate-fade-in">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-brand-yellow">Personalizar pedido</span>
+                    <h3 id="custom-prod-name" class="font-display text-2xl font-bold uppercase tracking-wide text-white leading-tight">Producto</h3>
+                </div>
+                <button type="button" onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-neutral-900 border border-white/10 rounded-xl p-2.5">
+                <span class="text-xs text-neutral-300 font-semibold">¿Prefieres sin vegetales?</span>
+                <button type="button" id="btn-no-veggies" onclick="toggleNoVeggies()"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-600/60 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-900/60 transition active:scale-95">
+                    🥗 Sin vegetales
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <p class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">Toca para quitar ingredientes:</p>
+                <div id="custom-ingredients-list" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-3">
+                <div>
+                    <span class="block text-[10px] uppercase tracking-wider text-neutral-500 font-bold">Precio</span>
+                    <span id="custom-prod-price" class="font-display text-xl font-bold text-brand-yellow">$0.00</span>
+                </div>
+                <button type="button" onclick="confirmCustomizedAdd()"
+                    class="flex-1 bg-brand-yellow hover:bg-brand-yellowHover text-black font-bold py-3 rounded-xl text-sm transition active:scale-[0.98] shadow-lg">
+                    Agregar al Pedido
+                </button>
+            </div>
         </div>
     </div>
 
@@ -711,19 +747,112 @@
 
         let appState = loadState();
         let cart = {};
+        let cartNotes = {};
         let deliveryType = 'Delivery GRATIS';
         let isAdminLoggedIn = false;
         let pendingLogoAction = null;
         let titleClickCount = 0;
         let titleClickTimer = null;
         let toastTimer = null;
+        let currentCustomItemId = null;
+        let currentCustomIngredients = [];
+        let removedIngredients = new Set();
+
+        const VEGGIE_WORDS = ['lechuga', 'cebolla', 'tomate', 'maíz', 'maiz'];
+        const REMOVABLE_INGREDIENTS = [
+            { key: 'lechuga', label: 'Lechuga', isVeggie: true },
+            { key: 'cebolla', label: 'Cebolla', isVeggie: true },
+            { key: 'tomate', label: 'Tomate', isVeggie: true },
+            { key: 'maíz', label: 'Maíz', isVeggie: true },
+            { key: 'queso amarillo', label: 'Queso amarillo', isVeggie: false },
+            { key: 'queso de año', label: 'Queso de año', isVeggie: false },
+            { key: 'queso facilita', label: 'Queso facilita', isVeggie: false },
+            { key: 'tocineta', label: 'Tocineta', isVeggie: false },
+            { key: 'huevo', label: 'Huevo', isVeggie: false },
+            { key: 'papitas', label: 'Papitas', isVeggie: false }
+        ];
+
+        const COMBO_BREAKDOWN = {
+            c1: [
+                { label: 'Salchipapa personal', ings: ['Papitas', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Perro 1', ings: ['Lechuga', 'Cebolla', 'Queso amarillo'] },
+                { label: 'Perro 2', ings: ['Lechuga', 'Cebolla', 'Queso amarillo'] },
+                { label: 'Perro 3', ings: ['Lechuga', 'Cebolla', 'Queso amarillo'] }
+            ],
+            c2: [
+                { label: 'Pepito crispy 1', ings: ['Lechuga', 'Cebolla', 'Maíz', 'Queso amarillo', 'Tocineta', 'Papitas'] },
+                { label: 'Pepito crispy 2', ings: ['Lechuga', 'Cebolla', 'Maíz', 'Queso amarillo', 'Tocineta', 'Papitas'] }
+            ],
+            c3: [
+                { label: 'Hamburguesa de Pollo 1', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] },
+                { label: 'Hamburguesa de Pollo 2', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] }
+            ],
+            c4: [
+                { label: 'Hamburguesa 1', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] },
+                { label: 'Hamburguesa 2', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] }
+            ],
+            c5: [
+                { label: 'Perro especial 1', ings: ['Lechuga', 'Cebolla', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Perro especial 2', ings: ['Lechuga', 'Cebolla', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Perro especial 3', ings: ['Lechuga', 'Cebolla', 'Queso amarillo', 'Tocineta'] }
+            ],
+            c6: [
+                { label: 'Hamburguesa crispy 1', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] },
+                { label: 'Hamburguesa crispy 2', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] },
+                { label: 'Salchipapa mediana', ings: ['Papitas', 'Queso amarillo', 'Maíz', 'Tocineta'] }
+            ],
+            c7: [
+                { label: 'Salchipapa personal', ings: ['Papitas', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Pepito', ings: ['Lechuga', 'Cebolla', 'Maíz', 'Queso amarillo', 'Tocineta', 'Papitas'] }
+            ],
+            c8: [
+                { label: 'Perro jumbo 1', ings: ['Lechuga', 'Cebolla', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Perro jumbo 2', ings: ['Lechuga', 'Cebolla', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Perro jumbo 3', ings: ['Lechuga', 'Cebolla', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Perro jumbo 4', ings: ['Lechuga', 'Cebolla', 'Queso amarillo', 'Tocineta'] }
+            ],
+            c9: [
+                { label: 'Salchipapa personal', ings: ['Papitas', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Perro Mixto', ings: ['Lechuga', 'Cebolla', 'Maíz', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Hamburguesa de Pollo', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] }
+            ],
+            c10: [
+                { label: 'Hamburguesa 1', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] },
+                { label: 'Hamburguesa 2', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] },
+                { label: 'Hamburguesa 3', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] },
+                { label: 'Hamburguesa 4', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso amarillo', 'Tocineta', 'Papitas'] }
+            ],
+            c11: [
+                { label: 'Enrrollado 1', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Maíz', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Enrrollado 2', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Maíz', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Enrrollado 3', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Maíz', 'Queso amarillo', 'Tocineta'] },
+                { label: 'Enrrollado 4', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Maíz', 'Queso amarillo', 'Tocineta'] }
+            ],
+            c12: [
+                { label: 'Cheese Burger 1', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso facilita', 'Tocineta', 'Papitas'] },
+                { label: 'Cheese Burger 2', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso facilita', 'Tocineta', 'Papitas'] },
+                { label: 'Cheese Burger 3', ings: ['Lechuga', 'Cebolla', 'Tomate', 'Queso facilita', 'Tocineta', 'Papitas'] }
+            ]
+        };
+
+        let comboRemovedMap = {};
+
+        function isVeggieLabel(label) {
+            return VEGGIE_WORDS.includes(label.toLowerCase());
+        }
+
+        function getRemovableIngredientsForItem(item, catId) {
+            if (catId === 'bebidas') return [];
+            const desc = (item.desc || '').toLowerCase();
+            return REMOVABLE_INGREDIENTS.filter(ing => desc.includes(ing.key) || (ing.key === 'maíz' && desc.includes('maiz')));
+        }
 
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (parsed && Array.isArray(parsed.categories) && typeof parsed.bcvRate === 'number') return parsed;
+                    if (parsed && Array.isArray(parsed.categories)) return parsed;
                 }
             } catch (_) {}
             return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -944,7 +1073,223 @@
         function addToCart(id) {
             const res = findItemById(id);
             if (!res || res.item.available === false) return;
+            const comboParts = COMBO_BREAKDOWN[id];
+            if (comboParts && comboParts.length > 0 && !cart[id]) {
+                openComboCustomizeModal(res.item, comboParts);
+                return;
+            }
+            const removable = getRemovableIngredientsForItem(res.item, res.cat.id);
+            if (removable.length > 0 && !cart[id]) {
+                openCustomizeModal(res.item, removable);
+                return;
+            }
             cart[id] = (cart[id] || 0) + 1;
+            renderMenu();
+            updateCartUI();
+            if (res.cat.id === 'perros') {
+                const hd = countHotDogsInCart();
+                showToast(hd >= 5 ? '🎉 ¡Desbloqueaste 1 bebida 1Lt GRATIS!' : `🌭 Llevas ${hd}/5 para 1Lt GRATIS`);
+            } else {
+                showToast(`Agregado: ${res.item.name}`);
+            }
+        }
+
+        function openComboCustomizeModal(item, comboParts) {
+            currentCustomItemId = item.id;
+            currentCustomIngredients = comboParts;
+            comboRemovedMap = {};
+            comboParts.forEach((_, idx) => { comboRemovedMap[idx] = new Set(); });
+            document.getElementById('custom-prod-name').textContent = item.name;
+            document.getElementById('custom-prod-price').textContent = formatUSD(item.price);
+            const hasVeggies = comboParts.some(p => p.ings.some(isVeggieLabel));
+            document.getElementById('btn-no-veggies').parentElement.classList.toggle('hidden', !hasVeggies);
+            renderComboCustomizeIngredients();
+            const m = document.getElementById('customize-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderComboCustomizeIngredients() {
+            const list = document.getElementById('custom-ingredients-list');
+            list.innerHTML = `<div class="w-full space-y-3 max-h-60 overflow-y-auto pr-1">` +
+                currentCustomIngredients.map((part, idx) => {
+                    const set = comboRemovedMap[idx] || new Set();
+                    const vegs = part.ings.filter(isVeggieLabel);
+                    const partAllVegsRemoved = vegs.length > 0 && vegs.every(v => set.has(v));
+                    return `
+                        <div class="bg-neutral-900/90 border border-white/10 rounded-xl p-2.5 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-xs font-bold text-brand-yellow">${part.label}</p>
+                                ${vegs.length > 0 ? `
+                                    <button type="button" onclick="toggleComboPartNoVeggies(${idx})"
+                                        class="px-2 py-0.5 rounded-md text-[10px] font-bold border transition active:scale-95 ${
+                                            partAllVegsRemoved
+                                                ? 'border-emerald-400 bg-emerald-500 text-black'
+                                                : 'border-emerald-600/60 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-900/60'
+                                        }">
+                                        ${partAllVegsRemoved ? '✓ Sin vegetales' : '🥗 Sin vegetales'}
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${part.ings.map(label => {
+                                    const isRemoved = set.has(label);
+                                    return `
+                                        <button type="button" onclick="toggleComboIngredient(${idx}, '${label}')"
+                                            class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition active:scale-95 ${
+                                                isRemoved
+                                                    ? 'bg-red-950/70 border-red-600/70 text-red-300 line-through'
+                                                    : 'bg-neutral-800 border-neutral-700 text-neutral-200 hover:border-brand-yellow'
+                                            }">
+                                            ${isRemoved ? '✕ Sin ' : '✓ '}${label}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('') + `</div>`;
+
+            const btn = document.getElementById('btn-no-veggies');
+            if (btn) {
+                const allVeggiesRemoved = currentCustomIngredients.every((part, idx) => {
+                    const vegs = part.ings.filter(isVeggieLabel);
+                    return vegs.every(v => (comboRemovedMap[idx] || new Set()).has(v));
+                });
+                btn.className = allVeggiesRemoved
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-400 bg-emerald-500 text-black transition active:scale-95'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-600/60 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-900/60 transition active:scale-95';
+                btn.textContent = allVeggiesRemoved ? '✓ Todo sin vegetales' : '🥗 Sin vegetales';
+            }
+        }
+
+        function toggleComboPartNoVeggies(idx) {
+            const part = currentCustomIngredients[idx];
+            if (!part) return;
+            if (!comboRemovedMap[idx]) comboRemovedMap[idx] = new Set();
+            const vegs = part.ings.filter(isVeggieLabel);
+            const allRemoved = vegs.length > 0 && vegs.every(v => comboRemovedMap[idx].has(v));
+            vegs.forEach(v => {
+                if (allRemoved) comboRemovedMap[idx].delete(v);
+                else comboRemovedMap[idx].add(v);
+            });
+            renderComboCustomizeIngredients();
+        }
+
+        function toggleComboIngredient(idx, label) {
+            if (!comboRemovedMap[idx]) comboRemovedMap[idx] = new Set();
+            if (comboRemovedMap[idx].has(label)) comboRemovedMap[idx].delete(label);
+            else comboRemovedMap[idx].add(label);
+            renderComboCustomizeIngredients();
+        }
+
+        function openCustomizeModal(item, removable) {
+            currentCustomItemId = item.id;
+            currentCustomIngredients = removable;
+            comboRemovedMap = null;
+            removedIngredients = new Set();
+            document.getElementById('custom-prod-name').textContent = item.name;
+            document.getElementById('custom-prod-price').textContent = formatUSD(item.price);
+            const hasVeggies = removable.some(r => r.isVeggie);
+            document.getElementById('btn-no-veggies').parentElement.classList.toggle('hidden', !hasVeggies);
+            renderCustomizeIngredients();
+            const m = document.getElementById('customize-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeCustomizeModal() {
+            const m = document.getElementById('customize-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            currentCustomItemId = null;
+        }
+
+        function renderCustomizeIngredients() {
+            const list = document.getElementById('custom-ingredients-list');
+            list.innerHTML = currentCustomIngredients.map(ing => {
+                const isRemoved = removedIngredients.has(ing.label);
+                return `
+                    <button type="button" onclick="toggleIngredient('${ing.label}')"
+                        class="px-3 py-1.5 rounded-full text-xs font-bold border transition active:scale-95 ${
+                            isRemoved
+                                ? 'bg-red-950/70 border-red-600/70 text-red-300 line-through'
+                                : 'bg-neutral-900 border-neutral-700 text-neutral-200 hover:border-brand-yellow'
+                        }">
+                        ${isRemoved ? '✕ Sin ' : '✓ '}${ing.label}
+                    </button>
+                `;
+            }).join('');
+
+            const veggies = currentCustomIngredients.filter(i => i.isVeggie);
+            const allVeggiesRemoved = veggies.length > 0 && veggies.every(v => removedIngredients.has(v.label));
+            const btn = document.getElementById('btn-no-veggies');
+            if (btn) {
+                btn.className = allVeggiesRemoved
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-400 bg-emerald-500 text-black transition active:scale-95'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-600/60 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-900/60 transition active:scale-95';
+                btn.textContent = allVeggiesRemoved ? '✓ Sin vegetales' : '🥗 Sin vegetales';
+            }
+        }
+
+        function toggleIngredient(label) {
+            if (removedIngredients.has(label)) removedIngredients.delete(label);
+            else removedIngredients.add(label);
+            renderCustomizeIngredients();
+        }
+
+        function toggleNoVeggies() {
+            if (comboRemovedMap) {
+                const allRemoved = currentCustomIngredients.every((part, idx) => {
+                    const vegs = part.ings.filter(isVeggieLabel);
+                    return vegs.every(v => (comboRemovedMap[idx] || new Set()).has(v));
+                });
+                currentCustomIngredients.forEach((part, idx) => {
+                    if (!comboRemovedMap[idx]) comboRemovedMap[idx] = new Set();
+                    part.ings.filter(isVeggieLabel).forEach(v => {
+                        if (allRemoved) comboRemovedMap[idx].delete(v);
+                        else comboRemovedMap[idx].add(v);
+                    });
+                });
+                renderComboCustomizeIngredients();
+                return;
+            }
+            const veggies = currentCustomIngredients.filter(i => i.isVeggie);
+            const allRemoved = veggies.length > 0 && veggies.every(v => removedIngredients.has(v.label));
+            veggies.forEach(v => {
+                if (allRemoved) removedIngredients.delete(v.label);
+                else removedIngredients.add(v.label);
+            });
+            renderCustomizeIngredients();
+        }
+
+        function confirmCustomizedAdd() {
+            const id = currentCustomItemId;
+            if (!id) return;
+            const res = findItemById(id);
+            if (!res) return;
+            cart[id] = (cart[id] || 0) + 1;
+
+            if (comboRemovedMap) {
+                const notes = [];
+                currentCustomIngredients.forEach((part, idx) => {
+                    const arr = Array.from(comboRemovedMap[idx] || []);
+                    if (arr.length > 0) notes.push(`${part.label}: sin ${arr.join(', ')}`);
+                });
+                if (notes.length > 0) cartNotes[id] = notes.join(' | ');
+                else delete cartNotes[id];
+                comboRemovedMap = null;
+            } else {
+                const removedArr = Array.from(removedIngredients);
+                if (removedArr.length > 0) {
+                    cartNotes[id] = `Sin: ${removedArr.join(', ')}`;
+                } else {
+                    delete cartNotes[id];
+                }
+            }
+            closeCustomizeModal();
             renderMenu();
             updateCartUI();
             if (res.cat.id === 'perros') {
@@ -957,8 +1302,12 @@
 
         function changeCartQty(id, delta) {
             const next = (cart[id] || 0) + delta;
-            if (next <= 0) delete cart[id];
-            else cart[id] = next;
+            if (next <= 0) {
+                delete cart[id];
+                delete cartNotes[id];
+            } else {
+                cart[id] = next;
+            }
             renderMenu();
             updateCartUI();
         }
@@ -1016,6 +1365,7 @@
                         <div class="bg-[#16161a] border border-white/10 rounded-xl p-3 flex items-center justify-between gap-3">
                             <div class="min-w-0">
                                 <h5 class="font-bold text-sm text-white truncate">${res.item.name}</h5>
+                                ${cartNotes[id] ? `<p class="text-[11px] text-amber-300 font-semibold leading-snug mt-0.5">${cartNotes[id]}</p>` : ''}
                                 <p class="text-xs font-bold text-brand-yellow">${formatUSD(res.item.price * qty)} <span class="text-[10px] font-normal text-neutral-400">(${formatBs(res.item.price * qty)})</span></p>
                             </div>
                             <div class="flex items-center bg-neutral-900 border border-neutral-700 rounded-lg shrink-0">
@@ -1089,7 +1439,10 @@
             const lines = ['*NUEVO PEDIDO - SALCHIFRESH*', ''];
             Object.entries(cart).forEach(([id, qty]) => {
                 const res = findItemById(id);
-                if (res) lines.push(`• ${qty}x ${res.item.name} (${formatUSD(res.item.price * qty)})`);
+                if (res) {
+                    const note = cartNotes[id] ? ` _(${cartNotes[id]})_` : '';
+                    lines.push(`• ${qty}x ${res.item.name}${note} (${formatUSD(res.item.price * qty)})`);
+                }
             });
             if (countHotDogsInCart() >= 5) lines.push('', '🎁 *PROMO APLICADA:* ¡1 bebida 1Lt GRATIS!');
             lines.push(
@@ -1509,25 +1862,27 @@
     </script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = {
+            apiKey: "AIzaSyBfawthKzan3qcterA6aIy2Zsxc2ovcRXk",
+            authDomain: "nfctapsolution.firebaseapp.com",
+            projectId: "nfctapsolution",
+            storageBucket: "nfctapsolution.firebasestorage.app",
+            messagingSenderId: "757827609516",
+            appId: "1:757827609516:web:f4b550cb235759b772d009",
+            measurementId: "G-T1Y1EZ4B7B"
+        };
 
         async function connectLiveMenu() {
-            if (typeof __firebase_config === 'undefined') return;
             try {
-                const firebaseConfig = JSON.parse(__firebase_config);
                 const app = initializeApp(firebaseConfig);
                 const auth = getAuth(app);
                 const db = getFirestore(app);
 
-                const cred = (typeof __initial_auth_token !== 'undefined' && __initial_auth_token)
-                    ? await signInWithCustomToken(auth, __initial_auth_token)
-                    : await signInAnonymously(auth);
-
-                if (!cred.user) return;
-                const menuDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'menu_state', 'main');
+                await signInAnonymously(auth);
+                const menuDocRef = doc(db, 'clientes', 'salchifresh');
                 onSnapshot(menuDocRef, (snap) => {
                     if (!snap.exists()) return;
                     const data = snap.data();
