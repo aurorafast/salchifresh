@@ -258,12 +258,20 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const ADMIN_USER = 'admin';
         const ADMIN_PASS = '1234';
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = {
+            apiKey: "AIzaSyBfawthKzan3qcterA6aIy2Zsxc2ovcRXk",
+            authDomain: "nfctapsolution.firebaseapp.com",
+            projectId: "nfctapsolution",
+            storageBucket: "nfctapsolution.firebasestorage.app",
+            messagingSenderId: "757827609516",
+            appId: "1:757827609516:web:f4b550cb235759b772d009",
+            measurementId: "G-T1Y1EZ4B7B"
+        };
 
         const DEFAULT_STATE = {
             bcvRate: 940.77,
@@ -368,25 +376,15 @@
 
         async function initFirebase() {
             try {
-                if (typeof __firebase_config === 'undefined') {
-                    setCloudBadge('Sin configurar', 'bg-amber-400');
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
+                const cred = await signInAnonymously(auth);
+                currentUser = cred.user;
 
                 if (!currentUser) return;
-                menuDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'menu_state', 'main');
+                menuDocRef = doc(db, 'clientes', 'salchifresh');
                 setCloudBadge('Sincronizado', 'bg-emerald-400');
 
                 onSnapshot(menuDocRef, (snap) => {
